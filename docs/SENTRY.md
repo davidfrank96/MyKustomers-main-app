@@ -1,5 +1,26 @@
 # Sentry Production Observability
 
+## Recovery and independent detection — 21 December 2026
+
+The repeated Data API failure recovered after a project restart. Sentry quota
+was exhausted during diagnosis, so direct API probes and Supabase logs supplied
+recovery evidence. The separate GitHub readiness workflow is prepared, with
+activation/notification verification pending manual merge. It emits no Sentry
+events and changes no error filters, sampling, security alerts or billing. Do
+not mark the recurring provider issue resolved solely because service recovered.
+See [current evidence and follow-up](PRODUCTION_OUTAGE_2026_12_21.md).
+
+## Recurrence and exhausted quota — 26 November 2026
+
+The production issue feed displayed an exceeded error quota and paused new
+error ingestion. The latest retained worker event on 22 November 18:26:02 UTC
+has `storage_code=PGRST003` on release `7b6d8cdcb996`; direct service logs on
+26 November confirmed continued Data API pool failures. Do not interpret the
+absence of fresh Sentry events as recovery, or resolve historical issues from
+brief silence. No error filters, sampling, plan or quota settings were changed.
+Use independent Data API readiness and provider logs while ingestion is paused.
+See [recovery evidence and remaining work](PRODUCTION_OUTAGE_2026_11_26.md).
+
 ## Data API incident diagnostics — 13 November 2026
 
 Storage failures now include only an allowlisted `storage_code` tag, defaulting

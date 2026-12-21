@@ -1,5 +1,39 @@
 # Testing
 
+## Approved dependency replacements — 21 December 2026
+
+An isolated clean installation of the approved PR 101 lockfile reports zero
+vulnerabilities. The unchanged production/full audit policy passes. All 1,234
+ordinary tests and 33 audit-policy/readiness tests pass; 24 existing opt-in
+tests remain skipped. Lint passes with the existing control-fixture unused-import
+warning, and type checking plus the optimized production build pass. The final
+lockfile changes only the six approved package families, with valid parent
+resolutions verified by `npm ls`. Required latest-head CI and manual release
+remain pending; see [scope and evidence](DEPENDENCY_SECURITY_REVIEW_2026_12_21.md).
+
+## Independent readiness execution — 21 December 2026
+
+The checker suite adds an isolated CLI test proving `CI=true` needs no app
+dependencies, ignores local env files and fails closed on missing configuration.
+Existing synthetic cases cover false-green public health, both data paths,
+deadlines, permission/transport failures and credential isolation. No test
+invokes production APIs. Live zero-row probes and the owner's phone PWA check
+separately verified restart recovery. Scheduled execution and alert delivery
+remain pending manual merge; see [the runbook](PRODUCTION_OUTAGE_2026_12_21.md).
+
+## Data API readiness diagnostics — 26 November 2026
+
+`node --test scripts/check-production-readiness.test.mjs` passes eight offline
+cases: healthy requests and credential isolation, either API unavailable behind
+green app health, permission denial without body reads, wrong health payload,
+transport/redirect errors, request deadlines and invalid configuration. Tests
+use synthetic credentials and no network. The existing CI Tests job runs them
+in addition to its unchanged application suite. The operator command separately
+passed live zero-row checks after the approved restart; the owner confirmed
+physical-phone PWA startup and page switching. This is not fresh-password login,
+delivery or long-term stability evidence. See the
+[incident report](PRODUCTION_OUTAGE_2026_11_26.md).
+
 ## PWA maintenance — 19 November 2026
 
 `notification-bell-maintenance.test.tsx`, `booking-live-sync.test.tsx` and

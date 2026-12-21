@@ -1,5 +1,28 @@
 # Deployment
 
+## Recovery and monitor activation — 21 December 2026
+
+The production backend and owner-tested PWA recovered through one project
+restart. No app deployment or upgrade was required. After manual merge of the
+readiness workflow, dispatch it on `main`, verify all three probes, observe a
+scheduled run, and confirm the owner's GitHub Actions notifications. Existing
+service-role repository secret is present; never copy it to clients or logs.
+The workflow pins the public production API origin. Monitoring activation is
+pending. A restart is recovery,
+not the permanent fix; follow up on provider ticket SU-570206. See the
+[recovery runbook](PRODUCTION_OUTAGE_2026_12_21.md).
+
+## Backend readiness after recovery — 26 November 2026
+
+`/api/health` is liveness only. Run the operator-only
+`node scripts/check-production-readiness.mjs` from a trusted checkout with the
+existing server environment to verify both liveness and authorized zero-row
+membership/business reads. A nonzero exit means at least one check failed or
+configuration is incomplete. No runtime route or public credential exposure is
+added. The checker is not a scheduled monitor or an automatic restart policy.
+The approved Supabase restart recovered this incident; a provider-level durable
+fix remains pending. See [details and support escalation](PRODUCTION_OUTAGE_2026_11_26.md).
+
 ## Brevo Provider-Delivery Activation
 
 `BREVO_WEBHOOK_SECRET` is a high-entropy server-only secret configured for

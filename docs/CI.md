@@ -1,5 +1,30 @@
 # Continuous Integration
 
+## Independent production readiness — 21 December 2026
+
+`production-readiness.yml` is separate from required PR CI. After manual merge,
+it schedules bounded app/Data API probes every 15 minutes and supports manual
+dispatch on `main`. Forks and other branches are excluded. It uses only the
+existing service-role secret in the probe step, a pinned public production
+Supabase origin, Node 22 and
+read-only repository permissions; no npm install, app build, migration, deploy,
+or automatic recovery runs. Its sanitized exit status fails when any probe
+fails. The checker uses supplied env only when `CI=true`.
+
+Activation and owner Actions notification delivery must be verified after
+merge. GitHub schedules can be delayed/dropped and public-repository schedules
+disable after 60 inactive days. See [the runbook](PRODUCTION_OUTAGE_2026_12_21.md).
+
+## Readiness checker regression coverage — 26 November 2026
+
+The existing Tests job also runs
+`node --test scripts/check-production-readiness.test.mjs`. These offline fixtures
+verify that app liveness cannot hide unavailable Data API reads, enforce bounded
+requests and prevent credential/error-detail output. No production probe runs
+in this step and no secrets, scheduled workflow, deployment or migration were
+added. Existing required checks and the protected Runtime Security guard remain
+unchanged.
+
 ## Browser setup resilience — 19 November 2026
 
 Run 44521754077 failed Profile/Social and Notification Contracts before browser
