@@ -1,5 +1,16 @@
 # Testing
 
+## Approved dependency replacements — 21 December 2026
+
+An isolated clean installation of the approved PR 101 lockfile reports zero
+vulnerabilities. The unchanged production/full audit policy passes. All 1,234
+ordinary tests and 33 audit-policy/readiness tests pass; 24 existing opt-in
+tests remain skipped. Lint passes with the existing control-fixture unused-import
+warning, and type checking plus the optimized production build pass. The final
+lockfile changes only the six approved package families, with valid parent
+resolutions verified by `npm ls`. Required latest-head CI and manual release
+remain pending; see [scope and evidence](DEPENDENCY_SECURITY_REVIEW_2026_12_21.md).
+
 ## Independent readiness execution — 21 December 2026
 
 The checker suite adds an isolated CLI test proving `CI=true` needs no app

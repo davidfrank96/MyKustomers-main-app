@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-21 — Approved PR 101 dependency security fixes
+
+Update the existing glob/minimatch overrides and compatible semver, terser,
+cross-spawn and ws lockfile resolutions. Clean installation reports zero
+vulnerabilities; local audit, tests, lint, types and production build pass.
+No audit-policy exception or application logic change. Latest-head CI and
+the owner's manual merge remain required. See the
+[dependency review](DEPENDENCY_SECURITY_REVIEW_2026_12_21.md).
+
 ## 2026-12-21 — Supabase recovery and independent readiness scheduling
 
 Restore the existing project through one supported restart; verify Data API,

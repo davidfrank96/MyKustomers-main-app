@@ -1,5 +1,17 @@
 # Security
 
+## Approved dependency remediation — 21 December 2026
+
+PR 101 replaces affected glob, minimatch, semver, terser, cross-spawn and ws
+copies after explicit owner approval. Only existing scoped override values and
+compatible lockfile resolutions change; no audit suppression, policy extension,
+new override or application authorization change is introduced. Clean local
+installation reports zero vulnerabilities and the existing production/full audit
+gate passes. Compatibility tests, lint, types and build pass. This is source
+verification, not evidence that production has deployed the update. Latest-head
+CI and manual merge remain release gates. See the
+[dependency review and advisory links](DEPENDENCY_SECURITY_REVIEW_2026_12_21.md).
+
 ## Independent readiness boundary — 21 December 2026
 
 The read-only readiness workflow runs only in the original repository on
