@@ -1,0 +1,42 @@
+name: Production Readiness
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-readiness
+  cancel-in-progress: false
+
+jobs:
+  readiness:
+    name: Production Readiness
+    # Production credentials are never used by a PR, a fork, or a dispatch
+    # against an unreviewed branch. Scheduling starts only after manual merge.
+    if: github.repository == 'davidfrank96/MyKustomers-main-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out reviewed production branch
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check application and zero-row Data API readiness
+        env:
+          CI: "true"
+          # Pin the public production origin so a test-project secret URL
+          # cannot accidentally make production readiness look healthy.
+          NEXT_PUBLIC_SUPABASE_URL: https://xtwzdgxbnlplsvcnmeje.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/check-production-readiness.mjs
+      - name: Explain failed readiness
+        if: failure()
+        run: echo '::error::Production readiness failed. Review the bounded probe results and the Supabase recovery runbook; this workflow never restarts services or changes data.'

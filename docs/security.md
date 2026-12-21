@@ -1,5 +1,17 @@
 # Security
 
+## Independent readiness boundary — 21 December 2026
+
+The read-only readiness workflow runs only in the original repository on
+`main`, never on a PR or fork. It pins the public production API origin and
+uses the existing service-role secret only in the probe step. It installs no
+application dependencies, persists no checkout credentials and has read-only
+repository permissions. The checker returns no rows/counts, follows no redirects,
+prints no raw bodies/errors and bounds each request to eight seconds. No public
+health endpoint, RLS/grant, auth session, security monitoring filter or key is
+changed. This detects a basic privileged read-path failure; it cannot establish
+user-level authorization or end-to-end availability by itself.
+
 ## Production incident boundary — 13 November 2026
 
 Login recovery preserves the current verified session but grants no business

@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-21 — Supabase recovery and independent readiness scheduling
+
+Restore the existing project through one supported restart; verify Data API,
+signed-in dashboard, scheduled RPCs and owner-confirmed phone PWA recovery.
+Add a bounded, read-only readiness workflow using existing GitHub secrets and
+the operator checker without installing the application. Schedule activation
+awaits manual merge; provider remediation and alert delivery remain pending.
+No application, database, authorization, dependency or hosting migration change.
+See [recovery and follow-up](PRODUCTION_OUTAGE_2026_12_21.md).
+
+## 2026-11-26 — Recurring Data API outage recovery and readiness diagnostics
+
+The approved project restart restored Data API reads and the owner verified
+phone PWA navigation. The provider root cause remains unresolved. Add an
+operator-only, zero-row readiness checker and eight offline regressions so a
+green public health response cannot mask unavailable membership/business APIs.
+No application, schema, permission, dependency or compute change. Record the
+Sentry quota gap, version discrepancy and owner-approved support escalation in the
+[incident report](PRODUCTION_OUTAGE_2026_11_26.md).
+
 ## 2026-11-19 — CI browser installation recovery
 
 Add bounded APT/Playwright installation retries and a ten-minute setup limit to

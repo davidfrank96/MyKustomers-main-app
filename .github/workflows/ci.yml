@@ -61,6 +61,8 @@ jobs:
         run: npm ci
       - name: Run unit, integration, and static security tests
         run: npm run test
+      - name: Verify read-only readiness checker with offline fixtures
+        run: node --test scripts/check-production-readiness.test.mjs
 
   build:
     name: Build
